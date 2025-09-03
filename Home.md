@@ -13,3 +13,9 @@ Currently, SimPathsEU supports the following countries:
 * Italy (IT)
 
 * Greece (EL)
+
+
+***
+
+For a detailed comparison between the EU and UK versions of the model, refer to the following document:
+[UK-EU-SimPaths_differences.docx](https://github.com/user-attachments/files/22113613/UK-EU-SimPaths_differences.docx)
