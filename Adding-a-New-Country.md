@@ -97,4 +97,4 @@ Several important parameters are configured here:
 
 ---
 
-**Summary:** When adding a new country, you’ll need to update **data files, country parameters, `.gitignore`, and multiple core classes** (`Labour.java`, `LabourMarket.java`, `Country.java`, `Region.java`, `Parameters.java`, `SimPaths*.java`).  
+**Summary:** When adding a new country, you’ll need to update **data files, country parameters, `.gitignore`, and multiple core classes** (`Person.java`, `BenefitUnit.java`, `Labour.java`, `LabourMarket.java`, `Country.java`, `Region.java`, `Parameters.java`, `SimPaths*.java`).  
