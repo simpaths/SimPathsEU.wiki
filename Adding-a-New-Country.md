@@ -50,11 +50,7 @@ In the **country-specific folder**:
   - `MIN_HOURLY_WAGE_RATE`  
   - `SAVINGS_RATE`  
 
-- `.gitignore`  
-  Update to exclude new country-specific data:  
-  - `InitialPopulations`  
-  - `EUROMODoutput`  
-  - `tax_donor_populations`
+
 
 ---
 
@@ -69,7 +65,7 @@ The following classes are likely to be adjsuted:
 - **SimPathsMultiRun.java** and **SimPathsStart.java** → add new country specification when loading `lastDatabaseCountryAndYear`
 - **BenefitUnit.java** → add new regional and labour categories `enum Regressors`
 - **Person.java** → add new regional variables
-
+- **.gitignore** → update to exclude new country-specific data: InitialPopulations, EUROMODoutput, tax_donor_populations
 ---
 
 ## 4. Important Notes
