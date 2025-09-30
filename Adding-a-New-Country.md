@@ -86,15 +86,12 @@ Make sure all regression estimates are available; otherwise, need to adjust the 
     - Probability of giving birth in **Person.java**  
   
 
----
-
-## 5. Parameters in `SimPathsModel.java`
-Several important parameters are configured here:  
-- **Alignment flags**  
+### Several important parameters are configured in `SimPathsModel.java`:
+-  alignment flags
 - `maxAge`  
 - `timeTrendStopsIn`  
 - `timeTrendStopsInMonetaryProcesses`
 
 ---
 
-**Summary:** When adding a new country, you’ll need to update **data files, country parameters, `.gitignore`, and multiple core classes** (`Person.java`, `BenefitUnit.java`, `Labour.java`, `LabourMarket.java`, `Country.java`, `Region.java`, `Parameters.java`, `SimPaths*.java`).  
+**Summary:** When adding a new country, you’ll need to update **data files, estimation `.xlsx` files, country parameters, `.gitignore`, and multiple core classes** (`Person.java`, `BenefitUnit.java`, `Labour.java`, `LabourMarket.java`, `Country.java`, `Region.java`, `Parameters.java`, `SimPaths*.java`).  
