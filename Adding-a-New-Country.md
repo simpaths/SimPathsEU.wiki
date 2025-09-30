@@ -72,11 +72,11 @@ The following classes are likely to be adjsuted:
 Make sure all regression estimates are available; otherwise, need to adjust the SimPaths code accordingly.  
 
 ### Existing Major Differences Between EU Models
-- **Italy**  
+- **Italy (IT)**  
   - has 5 labour categories in total: `"ZERO"` plus **4 additional categories** with **gender heterogeneity**.  
-- **HU, EL, PL**  
+- **Hungary (HU), Greece (EL), Poland (PL)**  
   - have 4 labour categories in total: `"ZERO"` plus **3 additional categories** with **no gender heterogeneity**.  
-- **Greece**  
+- **Greece (EL)**  
   - Missing fertility process `F1a`, requiring adjustments in:  
     - Fertility expectations in **ExpectationsFactory.java**  
     - Probability of giving birth in **Person.java**  
