@@ -2,12 +2,14 @@ This page outlines the required steps and code modifications when introducing a 
 
 ---
 
-## 1. Add Data Files
+## Add country-specific files
+
+1. Data Files
 - **InitialPopulations**  
 - **EUROMODoutput**
 
-### Estimation `.xlsx` Files
-- **Regression estimates of the processes** *  
+2. Estimation `.xlsx` Files
+- **Regression estimates of the processes** 
 - **Alignment targets**  
 - `policy_parameters.xlsx`  
 - **Mortality and fertility projections**
@@ -48,7 +50,7 @@ The following classes are usually modified:
 ---
 
 ## 4. Important Notes
-- Make sure **all regression estimates** are available; otherwise adjust the SimPaths code accordingly.  
+Make sure **all regression estimates** are available; otherwise adjust the SimPaths code accordingly.  
 
 ### Existing Major Differences Between EU Models
 - **Italy**  
