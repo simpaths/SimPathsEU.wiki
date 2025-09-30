@@ -4,6 +4,7 @@ This page outlines the required steps and code modifications when introducing a 
 
 ## Add country-specific files
 
+The following files need to be generated and then added: 
 1. Data Files
 - **InitialPopulations**  
 - **EUROMODoutput**
