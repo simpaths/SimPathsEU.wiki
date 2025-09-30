@@ -2,17 +2,20 @@ This page outlines the required steps and code modifications when introducing a 
 
 ---
 
-## Add country-specific files
+## 1. Add country-specific input files
 
-The following files need to be generated and then added: 
-1. Data Files
-- **InitialPopulations**  
+The following files need to be generated and then added to the country-specific input folder: 
+1. Data Files (not uploaded to GitHub)
+- **InitialPopulations** 
 - **EUROMODoutput**
 
 2. Estimation `.xlsx` Files
-- **Regression estimates of the processes** 
-- **Alignment targets**  
-- `policy_parameters.xlsx`  
+- **Regression estimates of the processes:** 
+  - 
+  - 
+  - 
+- **Alignment targets:**  
+  - `policy_parameters.xlsx`  
 - **Mortality and fertility projections**
 
 ---
