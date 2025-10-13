@@ -8,7 +8,8 @@ This calibration ensures that simulated labor market outcomes reflect observed e
 
 ## 1. Main Class: `ActivityAlignmentV2`
 - **Implements:** `IEvaluation`  
-- **Primary Role:** Defines function `f(x) = target - simulated(x)`, where x is a utility adjustment coefficient (in the current version of the SimPathsEU, it is a fixed cost associated with entering employment.
+- **Primary Role:** Defines the function `f(x) = target - simulated(x)`, where `x` is a utility adjustment coefficient. In the current version of **SimPathsEU**, this corresponds to a fixed cost associated with entering employment.
+
 
 For each subgroup (e.g., single males, couples, females with dependents), the model:
 
@@ -16,7 +17,8 @@ For each subgroup (e.g., single males, couples, females with dependents), the mo
 2. Computes the **simulated employment share** for given utility (adjusted fixed cost) parameters. 
 3. Computes the difference between target and simulated values.
 
-Later, the `ActivityAlignmentV2` (`A.A.V2`) is used in **root-finding process (`RootSearch`)**, where a fixed cost term is adjusted to minimize the difference between the target and simulated employment shares until convergence (i.e. until `|f(x)| < tol`).  
+Later, `ActivityAlignmentV2` (`A.A.V2`) is used in the **root-finding process** (`RootSearch`), where a fixed-cost term is iteratively adjusted to minimize the difference between the target and simulated employment shares until convergence (i.e., until `|f(x)| < tol`).
+
 ---
 
 ## 2. Alignment Mechanism
