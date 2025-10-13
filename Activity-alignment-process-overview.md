@@ -48,7 +48,7 @@ The alignment process modifies these coefficients to shift individuals’ propen
 6. This iterative process continues until the difference is sufficiently small (i.e., below the specified tolerance level).
 
 
-### 3. Subgroup Classification
+## 3. Subgroup Classification
 
 The `ActivityAlignmentV2` class determines subgroup membership via the `matchesSubgroup()` method, based on the following criteria:
 
@@ -79,7 +79,7 @@ Each call performs the following steps:
 3. Runs the root-search procedure until convergence.  
 4. Stores the resulting adjustment back into the model parameters.
 ---
-### 4. Process Flow Summary
+## 4. Process Flow Summary
           ┌──────────────────────────────┐
           │       Start Alignment        │
           │       (per subgroup)         │
