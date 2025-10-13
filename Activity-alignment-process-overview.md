@@ -38,14 +38,11 @@ The alignment process modifies these coefficients to shift individuals’ propen
 
 ---
 
-### 2.2 Where the Adjustment Happens
+### Step-by-Step
 
-In the `ActivityAlignmentV2` class, the adjustment is handled primarily in two methods:
-
-```java
-@Override
-public double evaluate(double[] args) {
-    double adjustment = args[0];
-    adjustCoefficients(adjustment);
-    return targetAggregateShareOfEmployed - computeSimulatedShare();
-}
+1. `evaluate()` receives an adjustment value from the root-search algorithm.  
+2. `adjustCoefficients()` applies this adjustment to the targeted regressors (utility coefficients).  
+3. The model recalculates employment outcomes via `updateLabourSupplyAndIncome()`.  
+4. `computeSimulatedShare` computes the new simulated employment share.  
+5. The difference between target and simulated shares (`target - simulated`) is calculated in `evaluate()` and returned to the root-search algorithm, which determines the next adjustment value.  
+6. This iterative process continues until the difference is sufficiently small (i.e., below the specified tolerance level).
