@@ -78,3 +78,52 @@ Each call performs the following steps:
 2. Constructs an `ActivityAlignmentV2` instance for the subgroup.  
 3. Runs the root-search procedure until convergence.  
 4. Stores the resulting adjustment back into the model parameters.
+---
+### 4. Process Flow Summary
+          ┌──────────────────────────────┐
+          │       Start Alignment        │
+          │       (per subgroup)         │
+          └───────────────┬──────────────┘
+                          │
+              ┌───────────▼────────────┐
+              │ Instantiate            │
+              │ ActivityAlignmentV2    │
+              │ (define subgroup &     │
+              │  regressorsToModify)   │
+              └───────────┬────────────┘
+                          │
+              ┌───────────▼────────────┐
+              │ Initialize RootSearch  │
+              │ with initial Δ₀(utility│
+              │  adjustment guess)     │
+              └───────────┬────────────┘
+                          │
+                 ┌────────▼────────┐
+                 │ evaluate(Δᵢ):   │ <---------------------------------------┐
+                 │  • Apply Δᵢ to  │                                         │
+                 │    coefficients │                                         │
+                 │  • Recompute    │                                         │
+                 │    labor supply │                                         │
+                 │  • Compute f(Δᵢ)│                                         │
+                 │    = target −   │                                         │
+                 │      simulated  │                                         │
+                 └────────┬────────┘                                         │
+                          │                                                  │
+              ┌───────────▼────────────┐                                     │
+              │ RootSearch             │            NO            ┌──────────┘─────────┐
+              │────────────────────────│ -----------------------> │ adjust Δᵢ₊₁        │
+              │ checks if |f(Δᵢ)|      │    iteration continues   │ using root finding │
+              │ < tolerance            │         (Δᵢ → Δᵢ₊₁)      └────────────────────┘
+              │ Converged?             │ 
+              └───────────┬────────────┘
+                          │YES
+                          │
+                ┌─────────▼─────────┐
+                │ Save final Δ*     │
+                └─────────┬─────────┘
+                          │
+              ┌───────────▼───────────┐
+              │ Alignment Complete    │
+              │ for the given subgroup│
+              └───────────────────────┘
+
