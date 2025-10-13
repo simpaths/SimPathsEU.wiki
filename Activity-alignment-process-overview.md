@@ -1,0 +1,1 @@
+The Activity Alignment process in SimPaths is used to calibrate the labor supply model so that simulated employment rates match their target (empirical) rates for each subgroup of benefit units.
