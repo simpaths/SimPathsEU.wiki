@@ -1,23 +1,23 @@
-The **Activity Alignment** process in *SimPaths* is used to calibrate the **labor supply model** so that simulated employment rates match their **target (empirical) rates** for each subgroup of benefit units.
+The **Activity Alignment** process in *SimPaths* is used to calibrate the **labour supply model** so that simulated employment rates match their **target rates** for each subgroup of benefit units.
 
-The alignment dynamically adjusts certain **utility coefficients** in the labor supply model — specifically those linked to the **fixed costs of work participation** — until the simulated share of employed individuals aligns with the target employment share defined in `Parameters`.
+The alignment dynamically adjusts certain **utility coefficients** in the labour supply model — specifically those linked to the **fixed costs of work participation** — until the simulated share of employed individuals aligns with the target employment share defined in `Parameters`.
 
-This calibration ensures that simulated labor market outcomes reflect observed employment behavior in each demographic subgroup.
 
 ---
 
 ## 1. Main Class: `ActivityAlignmentV2`
 - **Implements:** `IEvaluation`  
-- **Primary Role:** Defines the function `f(x) = target - simulated(x)`, where `x` is a utility adjustment coefficient. In the current version of **SimPathsEU**, this corresponds to a fixed cost associated with entering employment.
+- **Purpose:** Encapsulates the alignment logic for employment calibration by defining the function `f(x) = target - simulated(x)`, where `x` is a utility adjustment coefficient. In the current version of **SimPathsEU**, this corresponds to a fixed cost associated with entering employment.
 
 
-For each subgroup (e.g., single males, couples, females with dependents), the model:
+`ActivityAlignmentV2` operates at the subgroup level (e.g., single males, couples, females with dependents).  
+For each subgroup, it:
 
-1. Defines a **target employment share** from **input data**.  
-2. Computes the **simulated employment share** for given utility (adjusted fixed cost) parameters. 
-3. Computes the difference between target and simulated values.
+1. Retrieves the **target employment share** from **input data**.  
+2. Computes the **simulated employment share** given current utility parameters.  
+3. Returns the **difference** between the two (`target - simulated`).
 
-Later, `ActivityAlignmentV2` (`A.A.V2`) is used in the **root-finding process** (`RootSearch`), where a fixed-cost term is iteratively adjusted to minimize the difference between the target and simulated employment shares until convergence (i.e., until `|f(x)| < tol`).
+This function is then passed to the **root-finding algorithm (`RootSearch`)**, which iteratively adjusts the fixed-cost coefficient until convergence — i.e., until the simulated share matches the target within tolerance (**`|f(x)| < tol`**).
 
 ---
 
@@ -38,15 +38,16 @@ The alignment process modifies these coefficients to shift individuals’ propen
 
 ---
 
-### Step-by-Step
+### Step-by-Step Process
 
-1. `evaluate()` receives an adjustment value from the root-search algorithm.  
-2. `adjustCoefficients()` applies this adjustment to the targeted regressors (utility coefficients).  
-3. The model recalculates employment outcomes via `updateLabourSupplyAndIncome()`.  
-4. `computeSimulatedShare` computes the new simulated employment share.  
-5. The difference between target and simulated shares (`target - simulated`) is calculated in `evaluate()` and returned to the root-search algorithm, which determines the next adjustment value.  
-6. This iterative process continues until the difference is sufficiently small (i.e., below the specified tolerance level).
+1. **`evaluate()`** receives a proposed adjustment value (`x`) from the root-search algorithm.  
+2. **`adjustCoefficients()`** applies this adjustment to the specified utility coefficients.  
+3. The model **recalculates labor supply and income** using `updateLabourSupplyAndIncome()`.  
+4. **`computeSimulatedShare()`** measures the resulting employment rate.  
+5. The **difference** between target and simulated rates is returned to `RootSearch`.  
+6. **`RootSearch`** repeats the process, updating `x` until the difference is within the defined tolerance.
 
+---
 
 ## 3. Subgroup Classification
 
