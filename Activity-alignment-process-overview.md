@@ -33,8 +33,7 @@ These fixed costs differ by gender, e.g.:
 
 The alignment process modifies these coefficients to shift individuals’ propensity to work up or down — thereby changing the aggregate employment rate.
 
-> **Example:**  
-> If the simulated employment rate of single females is below the empirical target,  
+> **For example:** if the simulated employment rate of single females is below the empirical target,  
 > the model reduces the fixed cost term (`AlignmentFixedCostWomen`) to make working relatively more attractive.
 
 ---
