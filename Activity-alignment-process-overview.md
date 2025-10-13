@@ -46,3 +46,35 @@ The alignment process modifies these coefficients to shift individuals’ propen
 4. `computeSimulatedShare` computes the new simulated employment share.  
 5. The difference between target and simulated shares (`target - simulated`) is calculated in `evaluate()` and returned to the root-search algorithm, which determines the next adjustment value.  
 6. This iterative process continues until the difference is sufficiently small (i.e., below the specified tolerance level).
+
+
+### 3. Subgroup Classification
+
+The `ActivityAlignmentV2` class determines subgroup membership via the `matchesSubgroup()` method, based on the following criteria:
+
+- **Occupancy:** e.g., couple, single male, single female  
+- **At-risk-of-work flag:** `Person.atRiskOfWork()`  
+- **Adult-child flag:** `Person.getAdultChildFlag()`  
+
+This ensures that each benefit unit is correctly assigned to a single subgroup (e.g., *female adult child*, *male with dependent*, etc.).
+
+---
+
+Each subgroup calls `activityAlignment(...)` with its own configuration:
+
+| **Method**                                | **Subgroup**             | **Coefficient Adjusted**                         | **OccupancyExtended Flag**    |
+|-------------------------------------------|--------------------------|--------------------------------------------------|-------------------------------|
+| `activityAlignmentSingleMales()`           | Single males             | `AlignmentFixedCostMen`                          | `Single_Male`                 |
+| `activityAlignmentSingleACMales()`         | Adult-child males        | `AlignmentFixedCostMen`                          | `Male_AC`                     |
+| `activityAlignmentSingleFemales()`         | Single females           | `AlignmentFixedCostWomen`                        | `Single_Female`               |
+| `activityAlignmentSingleACFemales()`       | Adult-child females      | `AlignmentFixedCostWomen`                        | `Female_AC`                   |
+| `activityAlignmentCouples()`               | Couples                  | `AlignmentFixedCostMen`, `AlignmentFixedCostWomen` | `Couple`                      |
+| `activityAlignmentMaleWithDependents()`    | Males with dependents    | `AlignmentFixedCostMen`                          | `Male_With_Dependent`         |
+| `activityAlignmentFemaleWithDependents()`  | Females with dependents  | `AlignmentFixedCostWomen`                        | `Female_With_Dependent`       |
+
+Each call performs the following steps:
+
+1. Retrieves the current adjustment from the time-series parameters.  
+2. Constructs an `ActivityAlignmentV2` instance for the subgroup.  
+3. Runs the root-search procedure until convergence.  
+4. Stores the resulting adjustment back into the model parameters.
