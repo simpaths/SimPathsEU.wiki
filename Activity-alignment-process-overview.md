@@ -128,3 +128,15 @@ Each call performs the following steps:
               │ for the given subgroup│
               └───────────────────────┘
 
+
+## Occupancy groups (`group_code`)
+
+| `group_code` | Required At-Risk Flags on BU | `adultchildflag` | Description |
+|---------------|------------------------------|------------------|--------------|
+| `couple` | `bu_maleAtRisk == 1` **and** `bu_femaleAtRisk == 1` | (any) | Couple benefit unit where **both** the male and female are “at risk” (in the labour-market risk set). |
+| `male_wdep` | `bu_maleAtRisk == 1` **and** `bu_femaleAtRisk != 1` | (any) | Couple BU where the **male** is at risk and the female partner is **not** at risk (female is a dependent partner). |
+| `female_wdep` | `bu_maleAtRisk != 1` **and** `bu_femaleAtRisk == 1` | (any) | Couple BU where the **female** is at risk and the male partner is **not** at risk (male is a dependent partner). |
+| `smale` | (not used) | `adultchildflag == 0` | **Single male** benefit unit (not an adult child in a parental home). |
+| `sfemale` | (not used) | `adultchildflag == 0` | **Single female** benefit unit (not an adult child in a parental home). |
+| `male_AC` | (not used) | `adultchildflag == 1` | **Male adult child** benefit unit (male in parental home flagged as adult child). |
+| `female_AC` | (not used) | `adultchildflag == 1` | **Female adult child** benefit unit (female in parental home flagged as adult child). |
