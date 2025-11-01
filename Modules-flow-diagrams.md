@@ -1,3 +1,3 @@
 # Education module
 
-<img width="1144" height="742" alt="SimPathsEU education module -  MR2" src="https://github.com/user-attachments/assets/c9a80b87-99a1-4597-bffb-be94afee2f58" />
+<img width="1102" height="755" alt="Screenshot 2025-11-01 at 9 19 29 am" src="https://github.com/user-attachments/assets/f2becdb9-8324-4349-aa7d-ee441aba409e" />
