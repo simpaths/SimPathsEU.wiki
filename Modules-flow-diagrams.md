@@ -9,3 +9,6 @@ The remaining modules flow diagrams of SimPaths can be found at
 
 # Partnership module
 <img width="986" height="611" alt="Partnership" src="https://github.com/user-attachments/assets/22cd1d34-a67e-41cd-98cb-e61d1bd25f76" />
+
+# Mental helath cases module
+<img width="713" height="664" alt="Mental health cases" src="https://github.com/user-attachments/assets/6683c2f8-dfe9-4f94-b2e1-6d7c8dcf8660" />
