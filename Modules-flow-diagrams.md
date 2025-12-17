@@ -1,4 +1,11 @@
+Here are presented only those flow diagrams that are different for SimPathsEU compared to the SimPathsUK.
+The remaining modules flow diagrams of SimPaths can be found at
 # Education module
 
 
-<img width="1988" height="579" alt="Education" src="https://github.com/user-attachments/assets/bb0141be-e40f-4760-9781-991cd9a9f606" />
+
+<img width="986" height="611" alt="Education" src="https://github.com/user-attachments/assets/9a9e1b1c-e0d1-4973-a591-b14163686342" />
+
+
+# Partnership module
+<img width="986" height="611" alt="Partnership" src="https://github.com/user-attachments/assets/22cd1d34-a67e-41cd-98cb-e61d1bd25f76" />
