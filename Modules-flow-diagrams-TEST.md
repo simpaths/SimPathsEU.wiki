@@ -2,11 +2,12 @@ Here are presented only those flow diagrams that are different for SimPathsEU co
 The remaining modules flow diagrams of SimPaths can be found at
 [SimPathsUK modules page](https://github.com/centreformicrosimulation/SimPaths/wiki/6.-Modules).
 
+
 ## Education module
-![Education module flow diagram](diagrams/Education.png)
+<img src="diagrams/Education.png" alt="Education module flow diagram" width="986" />
 
 ## Partnership module
-![Partnership module flow diagram](diagrams/Partnership.png)
+<img src="diagrams/Partnership.png" alt="Partnership module flow diagram" width="986" />
 
 ## Mental health cases module
-![Mental health cases flow diagram](diagrams/MentalHealthCases.png)
+<img src="diagrams/MentalHealthCases.png" alt="Mental health cases flow diagram" width="713" />
