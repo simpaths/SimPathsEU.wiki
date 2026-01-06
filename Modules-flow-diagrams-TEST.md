@@ -4,10 +4,10 @@ The remaining modules flow diagrams of SimPaths can be found at
 
 
 ## Education module
-<img src="diagrams/Education.png" alt="Education module flow diagram" width="986" />
+<img src="diagrams/Education.png" alt="Education module flow diagram" width="1000"  height="630"/>
 
 ## Partnership module
-<img src="diagrams/Partnership.png" alt="Partnership module flow diagram" width="986" />
+<img src="diagrams/Partnership.png" alt="Partnership module flow diagram" width="1000" height="630"/>
 
 ## Mental health cases module
 <img src="diagrams/MentalHealthCases.png" alt="Mental health cases flow diagram" width="713" />
